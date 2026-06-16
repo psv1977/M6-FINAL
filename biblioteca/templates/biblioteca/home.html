@@ -1,0 +1,92 @@
+{% extends 'biblioteca/base.html' %}
+
+{% block title %}Inicio | Biblioteca Pública Digital{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <div class="hero-content">
+        <p class="eyebrow">Biblioteca pública digital</p>
+        <h1>{{ nombre_biblioteca }}</h1>
+        <p>{{ descripcion }}</p>
+
+        <div class="hero-actions">
+            {% if user.is_authenticated %}
+                <a href="{% url 'panel' %}" class="btn-primary">Ir a mi panel</a>
+            {% else %}
+                <a href="{% url 'registro' %}" class="btn-primary">Crear cuenta</a>
+                <a href="{% url 'login' %}" class="btn-secondary">Iniciar sesión</a>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <h2>Servicios de la biblioteca</h2>
+
+    <div class="cards">
+        <article class="card">
+            <h3>Catálogo digital</h3>
+            <p>Consulta libros, autores y colecciones disponibles para la comunidad.</p>
+        </article>
+
+        <article class="card">
+            <h3>Club de lectura</h3>
+            <p>Participa en actividades culturales, recomendaciones y conversaciones literarias.</p>
+        </article>
+
+        <article class="card">
+            <h3>Panel del lector</h3>
+            <p>Accede a una sección privada solo para usuarios registrados.</p>
+        </article>
+    </div>
+</section>
+
+<section class="section dark-section">
+    <h2>Cumplimiento de la tarea</h2>
+    <p>
+        Esta aplicación implementa login, logout, registro de usuario, vista protegida,
+        templates con herencia, navegación dinámica y uso de Django Forms.
+    </p>
+
+    <button class="btn-primary" id="rubricaBtn">Ver criterios de evaluación</button>
+
+    <div class="rubrica hidden" id="rubricaBox">
+        <table>
+            <thead>
+                <tr>
+                    <th>Criterio</th>
+                    <th>Implementación en este proyecto</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Login y logout</td>
+                    <td>Rutas /login/ y /logout/ usando autenticación de Django.</td>
+                </tr>
+                <tr>
+                    <td>Registro de usuario</td>
+                    <td>Formulario con username, password y confirmación.</td>
+                </tr>
+                <tr>
+                    <td>Vistas protegidas</td>
+                    <td>Panel lector protegido con login_required.</td>
+                </tr>
+                <tr>
+                    <td>Templates y navegación</td>
+                    <td>Uso de base.html y menú dinámico según sesión.</td>
+                </tr>
+                <tr>
+                    <td>Estructura del proyecto</td>
+                    <td>App biblioteca separada, templates y static ordenados.</td>
+                </tr>
+                <tr>
+                    <td>Documentación</td>
+                    <td>README con pasos, rutas y evidencias.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends 'biblioteca/base.html' %}
+
+{% block title %}Panel lector | Biblioteca Pública Digital{% endblock %}
+
+{% block content %}
+
+<section class="dashboard">
+    <div class="dashboard-header">
+        <p class="eyebrow">Vista protegida</p>
+        <h1>Bienvenido, {{ user.username }}</h1>
+        <p>Este panel solo puede ser visto por usuarios autenticados.</p>
+    </div>
+
+    <div class="dashboard-grid">
+        <article class="card">
+            <h2>Libros destacados</h2>
+            <ul>
+                {% for libro in libros_destacados %}
+                    <li>{{ libro }}</li>
+                {% endfor %}
+            </ul>
+        </article>
+
+        <article class="card">
+            <h2>Servicios disponibles</h2>
+            <ul>
+                {% for servicio in servicios %}
+                    <li>{{ servicio }}</li>
+                {% endfor %}
+            </ul>
+        </article>
+    </div>
+</section>
+
+{% endblock %}
