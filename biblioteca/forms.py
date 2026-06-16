@@ -12,7 +12,7 @@ class RegistroUsuarioForm(UserCreationForm):
     password1 = forms.CharField(
         label="Contraseña",
         widget=forms.PasswordInput,
-        help_text="La contraseña debe tener al menos 8 caracteres y no puede ser completamente numérica."
+        help_text="Debe tener al menos 8 caracteres"
     )
 
     password2 = forms.CharField(
